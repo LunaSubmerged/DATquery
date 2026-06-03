@@ -303,6 +303,24 @@ async def priority(ctx, *, args):
     else:
         await ctx.send(f'"{args}" is not a recognised pokemon.')
 
+@bot.command(help = "Input a name to show the 2en moves of a pokemon.")
+async def cheap(ctx, *, args):
+    count = args.count(",")
+    if count == 0:
+        pokemon_name = args
+        level = 4
+    else:
+        pokemon_name, level_str = args.split(',', 1)
+        level = int(level_str)
+    pokemon = pokemonDb.getPokemon(pokemon_name)
+    if pokemon is not None:
+        cheap_moves = filter(lambda move: int(move.en_cost) <= 2, pokemon.get_moves())
+        cheap_moves = filter(lambda move: int(move.level) <= level, cheap_moves)
+        embed = embed_builder.cheapMovesInfo(pokemon, cheap_moves, level)
+        await ctx.send(embed=embed)
+    else:
+        await ctx.send(f'"{args}" is not a recognised pokemon.')
+
 
 @bot.command(help = "Input two pokemon and a level(optional).")
 async def matchup(ctx, *, args):

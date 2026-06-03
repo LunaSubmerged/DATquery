@@ -334,10 +334,28 @@ def priorityMovesInfo(pokemon, priority_moves, level):
     priority_moves = list(priority_moves)
     priority_moves.sort(key = priority, reverse= True)
     priority_other = filter(lambda move: move.category == "Other", priority_moves)
-    priority_attacks = filter(lambda move: move.category != "Other", priority_moves)
-    priority_attacks = list(priority_attacks)
-    attacks = ", ".join(move.name for move in priority_attacks)
+    cheap_attacks = filter(lambda move: move.category != "Other", priority_moves)
+    cheap_attacks = list(cheap_attacks)
+    attacks = ", ".join(move.name for move in cheap_attacks)
     other = ", ".join(move.name for move in priority_other)
+    embed.add_field(name = "Attacks", value = attacks)
+    embed.add_field(name = "Other", value = other)
+
+    return embed
+
+
+def cheapMovesInfo(pokemon, cheap_moves, level):
+    embed = discord.Embed(
+        color = discord.Color.dark_teal(),
+        title = f"{pokemon.name} 2En Moves At Level {level}",
+    )
+    embed.set_thumbnail(url = "https://play.pokemonshowdown.com/sprites/bw/" + pokemon.showdown_alias + ".png")
+    cheap_moves = list(cheap_moves)
+    cheap_other = filter(lambda move: move.category == "Other", cheap_moves)
+    cheap_attacks = filter(lambda move: move.category != "Other", cheap_moves)
+    cheap_attacks = list(cheap_attacks)
+    attacks = ", ".join(move.name for move in cheap_attacks)
+    other = ", ".join(move.name for move in cheap_other)
     embed.add_field(name = "Attacks", value = attacks)
     embed.add_field(name = "Other", value = other)
 
