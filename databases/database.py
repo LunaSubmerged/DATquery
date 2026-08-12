@@ -10,7 +10,23 @@ class Database:
         self.dictionary = {}
 
     def refresh_db(self):
+
         dat = requests.get(self.url)
+        print("Final URL:", dat.url)
+        print("Status:", dat.status_code)
+
+        retries = 0
+        failure = dat.status_code == 400
+        print("failure is " + str(failure))
+
+        while retries < 10 and failure:
+            dat = requests.get(self.url)
+            print("retry " + str(retries))
+            print("status code is " + str(dat.status_code))
+            retries += 1
+            failure = dat.status_code == 400
+
+
         dat.encoding = "utf-8"
         csv_file = StringIO(dat.text)
         reader = csv.DictReader(csv_file)
