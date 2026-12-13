@@ -129,18 +129,21 @@ async def discipline(ctx, *, arg):
     if discipline is not None:
         await ctx.send(embed = embed_builder.discipline_info(discipline))
     else:
-        await ctx.sent(f'"{arg}" is not a recognised discipline.')
+        await ctx.send(f'"{arg}" is not a recognised discipline.')
 
-@bot.command(help= "Input a name to show the description of a move.")
-async def move(ctx, *, arg):
-    move = movesDb.getMove(arg)
-    if move is not None:
-        await ctx.send(embed = embed_builder.moveInfo(move))
-    else:
-        await ctx.sent(f'"{arg}" is not a recognised move.')
+@bot.command(help= "Input comma separated names to show the descriptions of moves.", aliases = ["moves"])
+async def move(ctx, *, args):
+    move_names = args.split(",")
+    for move_name in move_names:
+        move_name = move_name.strip()
+        move = movesDb.getMove(move_name)
+        if move is not None:
+            await ctx.send(embed = embed_builder.moveInfo(move))
+        else:
+            await ctx.send(f'"{move_name}" is not a recognised move or list of moves.')
 
 
-@bot.command(help= "Input a name to show the description of a move.")
+@bot.command(help= "Input a name to show the contest description of a move.")
 async def contest(ctx, *, arg):
     move = movesDb.getMove(arg)
     if move is not None:
