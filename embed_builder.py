@@ -480,15 +480,13 @@ def links():
     _action_groups = "[Action Groups](https://www.smogon.com/forums/threads/3708940/#-10-6)"
     _main_page = "[BBP Forum](https://www.smogon.com/forums/forums/164/)"
     _DAT = "[DAT](https://docs.google.com/spreadsheets/d/1qIplFdrzRqHl91V7qRBtsb9LuC1TYW--TFoNlTDvpbA/edit?gid=825844183#gid=825844183)"
-    _combo_finder = "[Profile Maker/Combo Finder](https://docs.google.com/spreadsheets/d/1KuqXxwczBg_1X__K4z0uG5nImm2l5Q3VM0PPVcAsjKM/edit)"
-    _first_order_guide = "[HAF Guide To First Ordering](https://www.smogon.com/forums/threads/3697025/page-16#post-10237123)"
-    _move_highlighting_guide = "[HAF Move Highlighting Guide](https://www.smogon.com/forums/threads/3697025/page-15#post-10068511)"
+    _tool_sheet = "[Tool Sheet](https://docs.google.com/spreadsheets/d/1goylg6jF1r9OSKeanBcUmKK3su1b_MKu7XlM5VdqruY/edit?gid=0#gid=0)"
     _reffing_guide = "[Duo Reffing Guide](https://www.smogon.com/forums/threads/3697025/post-10316439)"
 
     embed.add_field(name="Rule Book", value=f"{_getting_started}\n{_comp_rules}\n{_substitutions}\n{_action_groups}")
     embed.add_field(name = "Data", value =f"{_quick_access}\n{_realgam}\n{_subway}\n{_safari}\n{_raid}\n{_guild}\n{_battle_tree}\n{_pike}\n{_boasts}")
     embed.add_field(name="\u1CBC", value = "\u1CBC", inline= False)
-    embed.add_field(name="Tools", value=f"{_main_page}\n{_DAT}\n{_combo_finder}")
-    embed.add_field(name="Community Guides", value=f"{_first_order_guide}\n{_move_highlighting_guide}\n{_reffing_guide}")
+    embed.add_field(name="Tools", value=f"{_main_page}\n{_DAT}\n{_tool_sheet}")
+    embed.add_field(name="Community Guides", value=f"{_reffing_guide}")
     return embed
 #endregion
