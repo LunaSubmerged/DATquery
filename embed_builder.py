@@ -360,6 +360,23 @@ def cheapMovesInfo(pokemon, cheap_moves, level):
     embed.add_field(name = "Other", value = other)
 
     return embed
+
+def inaccurateMovesInfo(pokemon, inaccurate_moves, level):
+    embed = discord.Embed(
+        color = discord.Color.dark_teal(),
+        title = f"{pokemon.name} Inaccurate Moves At Level {level}",
+    )
+    embed.set_thumbnail(url = "https://play.pokemonshowdown.com/sprites/bw/" + pokemon.showdown_alias + ".png")
+    inaccurate_moves = list(inaccurate_moves)
+    inaccurate_other = filter(lambda move: move.category == "Other", inaccurate_moves)
+    inaccurate_attacks = filter(lambda move: move.category != "Other", inaccurate_moves)
+    inaccurate_attacks = list(inaccurate_attacks)
+    attacks = ", ".join(move.name for move in inaccurate_attacks)
+    other = ", ".join(move.name for move in inaccurate_other)
+    embed.add_field(name = "Attacks", value = attacks)
+    embed.add_field(name = "Other", value = other)
+
+    return embed
 # endregion
 
 # region TYPES

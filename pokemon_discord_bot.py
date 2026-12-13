@@ -321,6 +321,25 @@ async def cheap(ctx, *, args):
     else:
         await ctx.send(f'"{args}" is not a recognised pokemon.')
 
+@bot.command(help = "Input a name to show the inaccurate moves of a pokemon.", aliases = ["inaccurate", "missable", "inacc"])
+async def miss(ctx, *, args):
+    count = args.count(",")
+    if count == 0:
+        pokemon_name = args
+        level = 4
+    else:
+        pokemon_name, level_str = args.split(',', 1)
+        level = int(level_str)
+    pokemon = pokemonDb.getPokemon(pokemon_name)
+    if pokemon is not None:
+        inaccurate_moves = filter(lambda move: move.acc != "--", pokemon.get_moves())
+        inaccurate_moves = filter(lambda move: int(move.acc.rstrip("%")) < 100, inaccurate_moves)
+        inaccurate_moves = filter(lambda move: int(move.level) <= level, inaccurate_moves)
+        embed = embed_builder.inaccurateMovesInfo(pokemon, inaccurate_moves, level)
+        await ctx.send(embed=embed)
+    else:
+        await ctx.send(f'"{args}" is not a recognised pokemon.')
+
 
 @bot.command(help = "Input two pokemon and a level(optional).")
 async def matchup(ctx, *, args):
