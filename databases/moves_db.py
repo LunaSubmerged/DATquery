@@ -58,7 +58,7 @@ class MoveDatabase(Database):
                         sanitized_row["description"] = ""
 
                 if "Tags" in row:
-                    sanitized_row["contest_description"] = rows[count + 1]["Tags"]
+                    sanitized_row["contest_description"] = rows[count + 1]["Genre"]
                     if "\n" in sanitized_row["contest_description"]:
                         constest_fluff, contest_description = sanitized_row["contest_description"].split("\n", 1)
                         sanitized_row["contest_fluff"] = constest_fluff
